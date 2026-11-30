@@ -1,6 +1,8 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-wallet_private.pem
-*.pem
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+*.jks
+*.keystore

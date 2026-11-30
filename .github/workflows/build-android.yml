@@ -2,8 +2,6 @@ name: Build TAZVIRA AI APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 jobs:
   build:
@@ -32,7 +30,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build debug APK
+      - name: Validate Kotlin and Android resources
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK

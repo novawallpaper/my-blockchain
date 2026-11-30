@@ -72,6 +72,8 @@ private fun TazviraHome(onSpeak: (String) -> Unit) {
         }
     }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
+
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -114,7 +116,6 @@ private fun TazviraHome(onSpeak: (String) -> Unit) {
                         status = "सुन रहा हूँ..."
                         // Speech recognition is started only after a clear user action.
                         // Always-on wake-word listening will be implemented separately.
-                        val context = androidx.compose.ui.platform.LocalContext.current
                         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                             launchSpeech(speechLauncher)
                         } else {

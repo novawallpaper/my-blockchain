@@ -1,35 +1,24 @@
-# My Blockchain
+# TAZVIRA AI — Android Assistant
 
-A first educational proof-of-work blockchain prototype. The coin name and ticker are intentionally left undecided.
+This repository is being repurposed from an educational blockchain experiment into a native Android voice-assistant project.
 
-## Run it from a phone
+## Current prototype
+- Native Android app using Kotlin and Jetpack Compose
+- Dark TAZVIRA AI home screen
+- Microphone permission flow
+- Hindi speech recognition through Android's installed speech-recognition service
+- Spoken placeholder response using Android TextToSpeech
 
-1. Open this repository on GitHub.
-2. Use GitHub Codespaces (if enabled for your account) and create a codespace on the `main` branch.
-3. In the terminal, run:
+## Not implemented yet
+- Always-on "Hey TAZVIRA" wake-word detection
+- Speaker verification (recognizing only the owner's voice)
+- Connected AI model / internet answer engine
+- Phone actions, calls, messages, alarms, and reminders
+- Background microphone service and battery-conscious operation
 
-```bash
-python blockchain.py
-```
+The current prototype listens only after the user taps the microphone button. This is intentional; always-on listening needs a separately designed foreground service, visible notification, explicit consent, and careful battery/privacy testing.
 
-Run the tests:
+## Build
+Open this repository in Android Studio, allow Gradle sync, then run the app on an Android device with microphone permission enabled.
 
-```bash
-python -m unittest discover -s tests -v
-```
-
-## What is included
-
-- SHA-256 block hashing
-- Proof-of-work mining
-- Previous-block hash linking
-- A basic pending transaction list
-- A simple mining reward
-- Chain integrity checks
-- Unit tests
-
-## Important limitations
-
-This is a learning prototype that runs as one local program. It is **not** Bitcoin and is not yet an independent decentralized cryptocurrency. It does not include peer-to-peer node discovery, network consensus, secure wallets/private-key signing, transaction signatures, balances/UTXO validation, difficulty adjustment, spam protection, audited cryptography, or production monitoring. The current example does not enforce spendable balances, so do not use it for real funds.
-
-A real public blockchain needs multiple independently operated nodes, a carefully specified consensus protocol, security review, reliable infrastructure, and legal/compliance review before any public launch or fundraising.
+A compatible Android SDK and Gradle environment are required. This repository does not yet contain a Gradle wrapper or a built APK.

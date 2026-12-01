@@ -103,27 +103,35 @@ class MainActivity : ComponentActivity() {
                                 val hideAnnouncementBar = """
                                     (function() {
                                       function hideTazviraAnnouncement() {
-                                        var nodes = Array.from(document.querySelectorAll('body *'));
-                                        var candidates = nodes.filter(function(el) {
-                                          if (el.dataset.tazviraAnnouncementHidden === '1') return false;
-                                          var text = (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim().toUpperCase();
-                                          if (!text.includes('COMPLIMENTARY SHIPPING ON ORDERS ABOVE')) return false;
-                                          var r = el.getBoundingClientRect();
-                                          return r.width >= window.innerWidth * 0.75 && r.height >= 20 && r.height <= 100 && r.top >= -10 && r.top < 160;
+                                        var nodes = Array.from(document.querySelectorAll("body *"));
+                                        nodes.forEach(function(node) {
+                                          if (node.dataset && node.dataset.tazviraAnnouncementHidden === "1") return;
+                                          var text = (node.innerText || node.textContent || "").replace(/\\s+/g, " ").trim().toUpperCase();
+                                          if (!text.includes("COMPLIMENTARY SHIPPING ON ORDERS ABOVE")) return;
+                                          var el = node;
+                                          for (var level = 0; level < 9 && el && el !== document.body; level++, el = el.parentElement) {
+                                            var r = el.getBoundingClientRect();
+                                            var style = window.getComputedStyle(el);
+                                            if (r.width >= window.innerWidth * 0.65 && r.height >= 18 && r.height <= 190 && r.top >= -20 && r.top < 240 && style.display !== "none") {
+                                              el.dataset.tazviraAnnouncementHidden = "1";
+                                              el.style.setProperty("display", "none", "important");
+                                              el.style.setProperty("visibility", "hidden", "important");
+                                              el.style.setProperty("height", "0", "important");
+                                              el.style.setProperty("min-height", "0", "important");
+                                              el.style.setProperty("padding", "0", "important");
+                                              el.style.setProperty("margin", "0", "important");
+                                              break;
+                                            }
+                                          }
                                         });
-                                        if (!candidates.length) return;
-                                        candidates.sort(function(a, b) {
-                                          return a.getBoundingClientRect().height - b.getBoundingClientRect().height;
-                                        });
-                                        var bar = candidates[0];
-                                        bar.dataset.tazviraAnnouncementHidden = '1';
-                                        bar.style.setProperty('display', 'none', 'important');
                                       }
                                       hideTazviraAnnouncement();
-                                      if (!window.__tazviraAnnouncementObserver) {
-                                        window.__tazviraAnnouncementObserver = new MutationObserver(hideTazviraAnnouncement);
-                                        window.__tazviraAnnouncementObserver.observe(document.documentElement, {childList:true,subtree:true,characterData:true});
-                                      }
+                                      if (window.__tazviraAnnouncementObserver) window.__tazviraAnnouncementObserver.disconnect();
+                                      window.__tazviraAnnouncementObserver = new MutationObserver(hideTazviraAnnouncement);
+                                      window.__tazviraAnnouncementObserver.observe(document.documentElement, {childList:true,subtree:true,characterData:true,attributes:true});
+                                      window.addEventListener("resize", hideTazviraAnnouncement);
+                                      setTimeout(hideTazviraAnnouncement, 300);
+                                      setTimeout(hideTazviraAnnouncement, 1000);
                                     })();
                                 """.trimIndent()
                                 view.evaluateJavascript(hideAnnouncementBar, null)

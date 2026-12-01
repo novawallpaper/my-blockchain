@@ -105,22 +105,17 @@ class MainActivity : ComponentActivity() {
                                       function hideTazviraAnnouncement() {
                                         var nodes = Array.from(document.querySelectorAll("body *"));
                                         nodes.forEach(function(node) {
-                                          if (node.dataset && node.dataset.tazviraAnnouncementHidden === "1") return;
                                           var text = (node.innerText || node.textContent || "").replace(/\\s+/g, " ").trim().toUpperCase();
                                           if (!text.includes("COMPLIMENTARY SHIPPING ON ORDERS ABOVE")) return;
                                           var el = node;
-                                          for (var level = 0; level < 9 && el && el !== document.body; level++, el = el.parentElement) {
+                                          for (var level = 0; level < 6 && el && el !== document.body; level++, el = el.parentElement) {
                                             var r = el.getBoundingClientRect();
-                                            var style = window.getComputedStyle(el);
-                                            if (r.width >= window.innerWidth * 0.65 && r.height >= 18 && r.height <= 190 && r.top >= -20 && r.top < 240 && style.display !== "none") {
-                                              el.dataset.tazviraAnnouncementHidden = "1";
+                                            var bg = window.getComputedStyle(el).backgroundColor;
+                                            var rgb = bg.match(/\\d+/g);
+                                            var dark = rgb && rgb.length >= 3 && (Number(rgb[0]) + Number(rgb[1]) + Number(rgb[2])) < 180;
+                                            if (dark && r.width >= window.innerWidth * 0.75 && r.height >= 18 && r.height <= 90 && r.top >= -10 && r.top < 180) {
                                               el.style.setProperty("display", "none", "important");
-                                              el.style.setProperty("visibility", "hidden", "important");
-                                              el.style.setProperty("height", "0", "important");
-                                              el.style.setProperty("min-height", "0", "important");
-                                              el.style.setProperty("padding", "0", "important");
-                                              el.style.setProperty("margin", "0", "important");
-                                              break;
+                                              return;
                                             }
                                           }
                                         });
@@ -128,10 +123,9 @@ class MainActivity : ComponentActivity() {
                                       hideTazviraAnnouncement();
                                       if (window.__tazviraAnnouncementObserver) window.__tazviraAnnouncementObserver.disconnect();
                                       window.__tazviraAnnouncementObserver = new MutationObserver(hideTazviraAnnouncement);
-                                      window.__tazviraAnnouncementObserver.observe(document.documentElement, {childList:true,subtree:true,characterData:true,attributes:true});
-                                      window.addEventListener("resize", hideTazviraAnnouncement);
-                                      setTimeout(hideTazviraAnnouncement, 300);
-                                      setTimeout(hideTazviraAnnouncement, 1000);
+                                      window.__tazviraAnnouncementObserver.observe(document.documentElement, {childList:true,subtree:true,characterData:true});
+                                      setTimeout(hideTazviraAnnouncement, 500);
+                                      setTimeout(hideTazviraAnnouncement, 1500);
                                     })();
                                 """.trimIndent()
                                 view.evaluateJavascript(hideAnnouncementBar, null)

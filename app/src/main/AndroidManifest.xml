@@ -5,6 +5,8 @@
     <application
         android:allowBackup="false"
         android:label="TAZVIRA"
+        android:icon="@drawable/tazvira_launcher"
+        android:roundIcon="@drawable/tazvira_launcher"
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">

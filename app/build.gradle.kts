@@ -5,15 +5,15 @@ plugins {
 }
 
 android {
-    namespace = "com.tazvira.ai"
+    namespace = "com.tazvira.shop"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.tazvira.ai"
+        applicationId = "com.tazvira.shop"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
     }
 
     compileOptions {
@@ -34,7 +34,7 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("androidx.webkit:webkit:1.12.1")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

@@ -1,7 +1,10 @@
-name: Build TAZVIRA AI APK
+name: Build TAZVIRA Shopping APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - tazvira-shopping-android
 
 jobs:
   build:
@@ -30,12 +33,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Validate Kotlin and Android resources
+      - name: Build Android APK
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TAZVIRA-AI-debug
+          name: TAZVIRA-Shopping-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error

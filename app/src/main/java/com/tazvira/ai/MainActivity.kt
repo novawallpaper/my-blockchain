@@ -25,8 +25,9 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = android.graphics.Color.BLACK
+        window.statusBarColor = android.graphics.Color.WHITE
         window.navigationBarColor = android.graphics.Color.BLACK
+        window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
 
         setContent {
             var webView by remember { mutableStateOf<WebView?>(null) }
@@ -93,6 +94,36 @@ class MainActivity : ComponentActivity() {
 
                             override fun onPageFinished(view: WebView, url: String?) {
                                 canGoBack = view.canGoBack()
+                                // Hide the shipping announcement only inside this Android app.
+                                val hideAnnouncementBar = """
+                                    (function() {
+                                      function hideTazviraAnnouncement() {
+                                        var nodes = Array.from(document.querySelectorAll('body *'));
+                                        nodes.forEach(function(match) {
+                                          var text = (match.innerText || match.textContent || '').replace(/\\s+/g, ' ').trim().toUpperCase();
+                                          if (!text.includes('COMPLIMENTARY SHIPPING ON ORDERS ABOVE')) return;
+                                          var el = match;
+                                          for (var i = 0; i < 6 && el && el !== document.body; i++, el = el.parentElement) {
+                                            var r = el.getBoundingClientRect();
+                                            if (r.top <= 30 && r.width >= window.innerWidth * 0.75 && r.height > 0 && r.height <= 130) {
+                                              el.style.setProperty('display', 'none', 'important');
+                                              el.style.setProperty('height', '0', 'important');
+                                              el.style.setProperty('min-height', '0', 'important');
+                                              el.style.setProperty('margin', '0', 'important');
+                                              el.style.setProperty('padding', '0', 'important');
+                                              break;
+                                            }
+                                          }
+                                        });
+                                      }
+                                      hideTazviraAnnouncement();
+                                      if (!window.__tazviraAnnouncementObserver) {
+                                        window.__tazviraAnnouncementObserver = new MutationObserver(hideTazviraAnnouncement);
+                                        window.__tazviraAnnouncementObserver.observe(document.documentElement, {childList:true,subtree:true,characterData:true});
+                                      }
+                                    })();
+                                """.trimIndent()
+                                view.evaluateJavascript(hideAnnouncementBar, null)
                             }
                         }
                         loadUrl(TAZVIRA_URL)

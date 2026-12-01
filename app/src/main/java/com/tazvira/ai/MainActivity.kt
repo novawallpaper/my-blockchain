@@ -99,22 +99,20 @@ class MainActivity : ComponentActivity() {
                                     (function() {
                                       function hideTazviraAnnouncement() {
                                         var nodes = Array.from(document.querySelectorAll('body *'));
-                                        nodes.forEach(function(match) {
-                                          var text = (match.innerText || match.textContent || '').replace(/\\s+/g, ' ').trim().toUpperCase();
-                                          if (!text.includes('COMPLIMENTARY SHIPPING ON ORDERS ABOVE')) return;
-                                          var el = match;
-                                          for (var i = 0; i < 6 && el && el !== document.body; i++, el = el.parentElement) {
-                                            var r = el.getBoundingClientRect();
-                                            if (r.top <= 30 && r.width >= window.innerWidth * 0.75 && r.height > 0 && r.height <= 130) {
-                                              el.style.setProperty('display', 'none', 'important');
-                                              el.style.setProperty('height', '0', 'important');
-                                              el.style.setProperty('min-height', '0', 'important');
-                                              el.style.setProperty('margin', '0', 'important');
-                                              el.style.setProperty('padding', '0', 'important');
-                                              break;
-                                            }
-                                          }
+                                        var candidates = nodes.filter(function(el) {
+                                          if (el.dataset.tazviraAnnouncementHidden === '1') return false;
+                                          var text = (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim().toUpperCase();
+                                          if (!text.includes('COMPLIMENTARY SHIPPING ON ORDERS ABOVE')) return false;
+                                          var r = el.getBoundingClientRect();
+                                          return r.width >= window.innerWidth * 0.75 && r.height >= 20 && r.height <= 100 && r.top >= -10 && r.top < 160;
                                         });
+                                        if (!candidates.length) return;
+                                        candidates.sort(function(a, b) {
+                                          return a.getBoundingClientRect().height - b.getBoundingClientRect().height;
+                                        });
+                                        var bar = candidates[0];
+                                        bar.dataset.tazviraAnnouncementHidden = '1';
+                                        bar.style.setProperty('display', 'none', 'important');
                                       }
                                       hideTazviraAnnouncement();
                                       if (!window.__tazviraAnnouncementObserver) {
